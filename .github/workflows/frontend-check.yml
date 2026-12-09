@@ -1,0 +1,26 @@
+name: Front-end checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node --check app.js
+      - name: Validate required files
+        shell: bash
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          test -s manifest.webmanifest
+          test -s logo.svg
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('Manifest OK')"
+      - name: Ensure static front-end has no backend dependencies
+        shell: bash
+        run: |
+          ! grep -Eiq 'supabase\.co|firebaseio\.com|api\.stripe\.com' app.js
+          echo "Sem conexões com provedores de backend no código front-end."
