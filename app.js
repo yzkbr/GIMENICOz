@@ -103,7 +103,7 @@
       whatsapp:'<circle cx="12" cy="11" r="9"/><path d="M6 18l-2 4 5-2M9 7c1 5 4 8 8 8"/>'
     };return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.arrow}</svg>`;
   }
-  function brand(){return `<a class="brand" href="#/"><div class="brand-badge">G'Z</div><div><div class="brand-name">GIMENICO'Z</div><div class="brand-sub">BARBER SHOP · 2017</div></div></a>`;}
+  function brand(){return `<a class="brand" href="#/"><img src="./logo.svg" alt="Logotipo original Gimenico'z Barber Shop" style="width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff"><div><div class="brand-name">GIMENICO'Z</div><div class="brand-sub">BARBER SHOP · 2017</div></div></a>`;}
   function a(href,label,cls=""){return `<a class="${cls}" href="#${href}">${label}</a>`;}
   function btn(label,act,cls="btn",extra=""){return `<button class="${cls}" data-act="${E(act)}" ${extra}>${label}</button>`;}
   function header(path){
@@ -227,7 +227,9 @@
     document.documentElement.setAttribute("data-theme",S.theme);
     let path=decodeURI(location.hash.slice(1)||"/").split("?")[0];
     let group=/^\/admin/.test(path)?"admin":/^\/recepcao/.test(path)?"recepcao":/^\/funcionario/.test(path)?"funcionario":/^\/cliente/.test(path)?"cliente":null;
-    let content=group==="admin"?viewAdmin(path):group==="recepcao"?viewReception(path):group==="funcionario"?viewStaff(path):group==="cliente"?viewClient(path):path.startsWith("/demo")?(path==="/demo/dados"?viewDataLab():path==="/demo/design-system"?viewDesignSystem():viewDemo()):publicPage(path);
+    const accessible=!group||S.role==="admin"||S.role===group||(group==="cliente"&&S.role==="assinante");
+    let content=!accessible?`<div class="content"><div class="card login-card"><h2>Área de acesso demonstrativo</h2><p>Este perfil não possui acesso simulado à área selecionada. Faça login como o perfil correspondente.</p>${a("/login","Escolher perfil de demonstração","btn")}</div></div>`:group==="admin"?viewAdmin(path):group==="recepcao"?viewReception(path):group==="funcionario"?viewStaff(path):group==="cliente"?viewClient(path):path.startsWith("/demo")?(path==="/demo/dados"?viewDataLab():path==="/demo/design-system"?viewDesignSystem():viewDemo()):publicPage(path);
+    if(!accessible)group=null;
     document.getElementById("app").innerHTML=`<div class="shell">${header(path)}${group?`<div class="app-layout">${sideMenu(group,path)}<main class="workspace">${content}</main></div>${bottom(group,path)}`:`${content}`}${modalHtml()}</div>`;
     document.title="GIMENICO'Z · "+(fullInventory.find(x=>x[2]===path)?.[1]||"Black & White Signature")+" · Demo";
     if(resetScroll)window.scrollTo({top:0,behavior:"instant"});
