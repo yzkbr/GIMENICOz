@@ -1,0 +1,17 @@
+{
+  "name": "GIMENICO'Z · Protótipo",
+  "short_name": "GIMENICO'Z",
+  "description": "Protótipo Black & White Signature — sem dados reais",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "./logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
